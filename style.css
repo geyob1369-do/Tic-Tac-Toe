@@ -1,0 +1,41 @@
+.whole{
+   display: flex;
+   flex-direction: column;
+   padding: 220px ;
+   width: 100vh;
+  
+   height: 100vh;
+    gap: 20px;
+    
+}
+.player_info{
+    background-color: red;
+    height: 50px;
+  
+}
+.board{
+    display: grid;
+    grid-template-columns: 130px 130px 130px;
+    grid-template-rows: 130px 130px 130px;
+    gap: 12px;
+    align-self: center;
+}
+.btn{
+    border-radius: 12px;
+}
+.btn2{
+    align-self: center;
+    display: flex;
+    
+}
+.new,.reset{
+    width: 130px;
+    height: 60px;
+    margin-top: 12px;
+    font-size: 20px;
+    background-color: rgb(156, 179, 180);
+
+}
+.new{
+    margin-right: 100px;
+}
