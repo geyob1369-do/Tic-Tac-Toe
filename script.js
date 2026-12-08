@@ -1,60 +1,172 @@
-const cells = document.querySelectorAll(".btn")
-const newGame = document.querySelector(".new")// clears the board and 
+const cells = document.querySelectorAll(".btn");
+const newGame = document.querySelector(".new"); // clears the board and
+const x_score = document.querySelector(".x_score_text");
+const y_score = document.querySelector('y_score_text');
 
-     const gameBoard = (function(){
-        const board = ['','','','','','','','',''];// private array
-        
+const gameBoard = (function () {
+    const board = ['', '', '', '', '', '', '', '', '']; // private array
 
-        function addValue(value,index) { //adds either X or Y.
-           if (value !== 'X' && value !== 'O') {
+    function addValue(value, index) { // adds either X or Y.
+        if (value !== 'X' && value !== 'O') {
             throw new Error("Invalid value: must be 'X' or 'O'.");
         }
         // 2. Validate index (must be integer 0-8)
-  if (!Number.isInteger(index) || index < 0 || index > 8) {
-    throw new Error("Invalid index: must be an integer between 0 and 8.");
-  }
-             board[index] =value;
+        if (!Number.isInteger(index) || index < 0 || index > 8) {
+            throw new Error("Invalid index: must be an integer between 0 and 8.");
+        }
+        board[index] = value;
     }
-        function display (index) {
-           return board[index];
-            
-        }
-        
-        
-        function reset() {
-         board.fill('')
-         return board.join('')// to remove the commas that are returned by .fill('')
-        }
 
-        return{
-            addValue,
-            display,
-            reset
-        } 
-    })()
-     
-//      function handleCellX() {
-//         cells.forEach((cell,index)=> {
-//         cell.addEventListener('click', ()=>{
-//            gameBoard.addValue('X',index)
-//             cell.textContent = gameBoard.display(index);
-//         })
-       
-//      })
-        
-//      }
-//      function handleCellO() {
-//         cells.forEach((cell,index)=> {
-//         cell.addEventListener('click', ()=>{
-//            gameBoard.addValue('O',index)
-//             cell.textContent = gameBoard.display(index);
-//         })
-       
-//      })
-        
-//      }
+    function display(index) {
+        return board[index];
+    }
 
-     function handleNewGame() {
+    function reset() {
+        board.fill('');
+        return board.join(''); // to remove the commas that are returned by .fill('')
+    }
+
+   function winLoseDrawBoard() {
+    /*
+0 | 1 | 2
+---------
+3 | 4 | 5
+---------
+6 | 7 | 8
+
+    */
+   for (let i = 0; i < board.length; i++) {
+   if (board[0] === board[1] ===board[2]) {
+    if (board[0] === 'X') {
+        return {
+            staus:'X'
+        }
+    
+   }else if (board[0] === 'O') {
+    return {
+        status:'O'
+    }
+    
+   }
+}
+   else if (board[0] === board[3] === board[6]) {
+    if (board[0] === 'X') {
+        return {
+            staus:'X'
+        }
+    
+   }else if (board[0] === 'O') {
+    return {
+        status:'O'
+    }
+    
+   }
+    
+   }
+   else if (board[3] === board[4] ===board[5]) {
+    if (board[0] === 'X') {
+        return {
+            staus:'X'
+        }
+    
+   }else if (board[0] === 'O') {
+    return {
+        status:'O'
+    }
+    
+   }
+    
+   }
+   else if (board[6] === board[7] === board[8]) {
+    if (board[0] === 'X') {
+        return {
+            staus:'X'
+        }
+    
+   }else if (board[0] === 'O') {
+    return {
+        status:'O'
+    }
+    
+   }
+    
+   }
+   else if (board[1] === board[4] ===board[7]) {
+    if (board[0] === 'X') {
+        return {
+            staus:'X'
+        }
+    
+   }else if (board[0] === 'O') {
+    return {
+        status:'O'
+    }
+    
+   }
+    
+   }
+   else if (board[2] === board[5] ===board[8]) {
+    if (board[0] === 'X') {
+        return {
+            staus:'X'
+        }
+    
+   }else if (board[0] === 'O') {
+    return {
+        status:'O'
+    }
+    
+   }
+    
+   }
+   else if (board[0] === board[4] ===board[8]) {
+    if (board[0] === 'X') {
+        return {
+            staus:'X'
+        }
+    
+   }else if (board[0] === 'O') {
+    return {
+        status:'O'
+    }
+    
+   }
+    
+   }
+   else if (board[2] === board[4] ===board[6]) {
+    if (board[0] === 'X') {
+        return {
+            staus:'X'
+        }
+    
+   }else if (board[0] === 'O') {
+    return {
+        status:'O'
+    }
+    
+   }
+    
+   }
+   else{
+    return{
+        status:'draw'
+    }
+    
+   }
+    
+   }
+    
+   }
+
+    return {
+        addValue,
+        display,
+        reset,
+        winLoseDrawBoard
+    };
+})();
+
+function handleNewGame() {
     newGame.addEventListener("click", () => {
         gameBoard.reset();
         cells.forEach((cell) => {
@@ -63,47 +175,38 @@ const newGame = document.querySelector(".new")// clears the board and
     });
 }
 
-// handleCellX();
-// handleCellO();
+function handleCells() {
+    const val1 = 'X'; // starts the value from X
+    const val2 = 'O';
+   
 
-cells.forEach((cell,index)=> {
-        cell.addEventListener('click', ()=>{
-           gameBoard.addValue('O',index)
+    let turn = 0;
+    cells.forEach((cell, index) => {
+        cell.addEventListener('click', () => {
+            const currentTurn = turn % 2 === 0 ? val1 : val2;
+            gameBoard.addValue(currentTurn, index);
             cell.textContent = gameBoard.display(index);
-        })
-       
-     })
+            turn++;
+        });
+        handleScore()
+    });
+
+
+}
+
+function handleScore() {
+    let status ='';
+    
+    if (gameBoard.winLoseDrawBoard()==='X') {
+        status=gameBoard.winLoseDrawBoard();
+        
+    }
+    x_score.textContent = status;
+
+
+    
+}
+
 
 handleNewGame();
-/*To alternate between only two values across an array up to a fixed length limit, use Array.from() with the modulo operator (%) on the index:
-javascript
-const val1 = "A";
-const val2 = "B";
-const limit = 6;
-
-const result = Array.from({ length: limit }, (_, index) => 
-  index % 2 === 0 ? val1 : val2
-);
-
-console.log(result); 
-// Output: ["A", "B", "A", "B", "A", "B"]
-Use code with caution.
-
-How it works
-
-• Array.from({ length: limit }). Creates an array with the exact number of slots defined by limit. [1] (https://www.youtube.com/watch?v=5vus_ie5ohQ&t=89)
-• index % 2 === 0. Checks if the current position is even (0, 2, 4...) or odd (1, 3, 5...).
-• ? val1 : val2. Places val1 on even indices and val2 on odd indices so they take turns without reversing order.
-
-Alternative: Filling an existing array
-
-If you already have an array with a set length (for example, new Array(5)), you can populate it using .map():
-javascript
-const existingArray = new Array(5).fill(null);
-const filled = existingArray.map((_, i) => (i % 2 === 0 ? "X" : "O"));
-
-console.log(filled);
-// Output: ["X", "O", "X", "O", "X"]
-Use code with caution.
-If you are trying to interleave elements from two existing arrays or pass these values into a function one by one, share a quick snippet of your current code and I can tailor the solution.
-*/
+handleCells();
