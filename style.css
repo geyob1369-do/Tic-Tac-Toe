@@ -1,27 +1,60 @@
-.whole{
-   display: flex;
-   flex-direction: column;
-   padding: 220px ;
-   width: 100vh;
-  
-   height: 100vh;
-    gap: 20px;
-    
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
 }
+body{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: burlywood;
+    font-family: "Roboto", sans-serif;
+}
+
+
+   .whole {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    min-height: 70vh;
+    gap: 10px;
+    min-width:340px;
+    justify-content: space-evenly;
+    background-color: rgb(201, 177, 177);
+    border-radius: 20px;
+   }
+
 .player_info{
-    background-color: red;
-    height: 50px;
-  
+    background-color: rgb(175, 143, 143);
+    min-height:50px;
+    width: 100%;
+    flex: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
 }
+.who_won{
+    font-family: "Press Start 2P", monospace;
+    font-size: 1.1rem;
+}
+
 .board{
     display: grid;
-    grid-template-columns: 130px 130px 130px;
-    grid-template-rows: 130px 130px 130px;
-    gap: 12px;
+    grid-template-columns:70px 70px 70px;
+    grid-template-rows:70px 70px 70px;
+    gap: 8px;
+    row-gap: 7px;
+    column-gap: 20px;
+
     align-self: center;
 }
 .btn{
     border-radius: 12px;
+    font-family: "Press Start 2P", monospace;
+    font-size: 1.75rem;
+    font-weight: bold;
 }
 .btn2{
     align-self: center;
@@ -37,5 +70,26 @@
 
 }
 .new{
-    margin-right: 100px;
+  justify-items: center;
+  border-radius: 12px;
+  font-family: "Roboto Condensed", sans-serif;
+  font-weight: 700;
+}
+.who_won > div{
+    font-size:1rem;
+    margin-top: 12px;
+    
+
+}
+.who_won{
+    display: flex; 
+    justify-content: space-between;
+    gap: 10px;
+  
+}
+
+#heading{
+    align-self: center;
+    font-family: "Press Start 2P", monospace;
+    font-size: 1.5rem;
 }
