@@ -1,12 +1,11 @@
 const cells = document.querySelectorAll(".btn");
 const newGame = document.querySelector(".new"); // clears the board and
-const x_score = document.querySelector(".x_score_text");
-const y_score = document.querySelector('y_score_text');
+let win_lose_draw_text = document.querySelector(".who_won")
 let turn = 0;
- let gameOver = false;
+let gameOver = false;
 
 const gameBoard = (function () {
-    const board = [null, null, null, null, null, null, null, null, null]; // private array
+const board = [null, null, null, null, null, null, null, null, null]; // private array
   
     
 
@@ -65,25 +64,45 @@ for (const combination of winningCombinations) {
     {
         gameOver = true;
 
-        return first
+        return {
+            first,
+            second,
+            third
+        }
     }
    
 }
-return 'draw'; // if the loop finishes without finding a winner
+return null; // if the loop finishes without finding a winner
 
+
+
+    }
+
+    function checkDraw() {
+        let isFull=board.every(cell=> cell !==null)
+
+        return isFull
+        
     }
 
     return {
         addValue,
         display,
         reset,
-        checkWinner
+        checkWinner,
+        checkDraw
         
     };
+    
 })();
+
+
+
 
 function handleNewGame() {
     newGame.addEventListener("click", () => {
+        turn =0;
+        win_lose_draw_text.textContent = ''
         gameBoard.reset();
         cells.forEach((cell) => {
             cell.textContent = "";
@@ -96,30 +115,55 @@ function handleCells() {
     const val2 = 'O';
     turn = 0;
     const limit = 9;
-
+   
 
     
     
     cells.forEach((cell, index) => {
+         
         cell.addEventListener('click', () => {
-            const currentTurn = turn % 2 === 0 ? val1 : val2;
+              
+            const currentTurn = turn%2 === 0 ? val1 : val2;
             
             gameBoard.addValue(currentTurn, index);
             cell.textContent = gameBoard.display(index);
 
-             let winner = gameBoard.checkWinner()
-              if (winner) {
-                console.log(`${winner} wins`);
-                return;
-            } 
+             let winner = gameBoard.checkWinner();
             
+
+
+              if (winner) {
+
+                win_lose_draw_text.textContent = `${winner.first} - won!!`
+                return;
+               
+               
+            }
+            if (gameBoard.checkDraw()) {
+                win_lose_draw_text.textContent = ` draw`
+                
+            }
+
+         
            
             turn++;
+             if (turn%2 !==0 && currentTurn===val2) {
+            turn=0;
+
+            
+        }
+            
+            
+           
+             
            
         });
-       
+         
+    
     });
-
+  
+   
+     
 
 }
 
